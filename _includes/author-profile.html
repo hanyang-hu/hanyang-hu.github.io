@@ -6,11 +6,18 @@
 
 <div itemscope itemtype="http://schema.org/Person">
 
-  <div class="author__avatar">
+  <div class="author__avatar{% if page.url == '/' %} author__avatar--watching{% endif %}">
     {% if author.avatar contains "://" %}
-    	<img src="{{ author.avatar }}" alt="{{ author.name }}">
+      {% assign avatar_src = author.avatar %}
     {% else %}
-    	<img src="{{ author.avatar | prepend: "/images/" | prepend: base_path }}" class="author__avatar" alt="{{ author.name }}">
+      {% assign avatar_src = author.avatar | prepend: "/images/" | prepend: base_path %}
+    {% endif %}
+    <img src="{{ avatar_src }}" class="author__avatar face-frame face-frame--neutral" alt="{{ author.name }}">
+    {% if page.url == '/' %}
+      <img src="{{ '/images/hanyang_photo_look_left.jpg' | prepend: base_path }}" class="author__avatar face-frame face-frame--overlay" data-face-direction="left" alt="" aria-hidden="true">
+      <img src="{{ '/images/hanyang_photo_look_right.jpg' | prepend: base_path }}" class="author__avatar face-frame face-frame--overlay" data-face-direction="right" alt="" aria-hidden="true">
+      <img src="{{ '/images/hanyang_photo_look_up.jpg' | prepend: base_path }}" class="author__avatar face-frame face-frame--overlay" data-face-direction="up" alt="" aria-hidden="true">
+      <img src="{{ '/images/hanyang_photo_look_down.jpg' | prepend: base_path }}" class="author__avatar face-frame face-frame--overlay" data-face-direction="down" alt="" aria-hidden="true">
     {% endif %}
   </div>
 

@@ -100,6 +100,50 @@
   }
 }
 
+/* AI-edited portrait states make the home-page avatar follow the pointer. */
+.author__avatar--watching {
+  position: relative;
+
+  .face-frame {
+    transition: opacity 120ms ease-in-out;
+  }
+
+  .face-frame--neutral {
+    position: relative;
+    z-index: 1;
+    opacity: 1;
+  }
+
+  .face-frame--overlay {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &.has-face-direction .face-frame--neutral {
+    opacity: 0;
+  }
+
+  .face-frame--overlay.is-active {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .author__avatar--watching {
+    .face-frame--neutral {
+      opacity: 1 !important;
+    }
+
+    .face-frame--overlay {
+      display: none;
+    }
+  }
+}
+
 .author__content {
   display: table-cell;
   vertical-align: top;
