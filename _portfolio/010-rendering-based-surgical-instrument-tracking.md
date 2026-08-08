@@ -1,6 +1,6 @@
 ---
 title: "Real-time Surgical Instrument Tracking with Evolutionary Optimization"
-excerpt: "A brief note on our IROS 2026 paper about CMA-ES, batched rendering, and online surgical-instrument tracking."
+excerpt: "A brief note on our IROS 2026 paper about CMA-ES, batched rendering, and online surgical-instrument tracking.<br/><img src='/portfolio/010-rendering-based-surgical-instrument-tracking/cover.png' alt='Overview of the rendering-based surgical instrument tracking framework'>"
 collection: portfolio
 permalink: /portfolio/rendering-based-surgical-instrument-tracking/
 ---
@@ -19,7 +19,7 @@ $$
 + \lambda_{\mathrm{kpt}}\,\mathcal{L}_{\mathrm{kpt}}(\Theta),
 $$
 
-where $\Theta$ denotes the pose and joint parameters. A constant-velocity Kalman filter provides temporal smoothing and initializes the search distribution for the next frame. Because CMA-ES does not require renderer gradients, the same optimization framework also supports joint angle-free estimation and bi-manual tracking.
+where $\Theta$ denotes the pose and joint parameters. A constant-velocity Kalman filter provides temporal smoothing and initializes the search distribution for the next frame. CMA-ES removes the need to differentiate through the renderer. Separately, the direct render-and-match formulation is simpler than feature-based tracking: joint readings can be omitted from the state initialization, and the state can be extended to two instruments without designing a new set of intermediate features. This is what enables joint angle-free and bi-manual tracking within the same framework.
 
 The most satisfying result is that the computationally simpler black-box formulation is also faster in practice. With three optimization iterations per frame, our method requires about 37% of the runtime of the differentiable-rendering baseline while improving pose reconstruction. In the fully online comparison, including segmentation, it reaches 43.34 FPS with a mask error of 0.1177, compared with 19.22 FPS and 0.2476 for the particle-filter baseline.
 

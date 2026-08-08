@@ -1,6 +1,6 @@
 ---
 title: "Wasserstein Policy Optimization"
-excerpt: "A MATH 277A course project on transporting stochastic policies through action space."
+excerpt: "A MATH 277A course project on transporting stochastic policies through action space.<br/><img src='/portfolio/011-wasserstein_policy_optimization/cover.png' alt='Comparison of policy gradient, natural policy gradient, and Wasserstein policy optimization'>"
 collection: portfolio
 permalink: /portfolio/wasserstein-policy-optimization/
 ---
