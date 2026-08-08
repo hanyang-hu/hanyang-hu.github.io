@@ -105,7 +105,7 @@
   position: relative;
 
   .face-frame {
-    transition: opacity 120ms ease-in-out;
+    transition: opacity 150ms ease-in-out;
   }
 
   .face-frame--neutral {
@@ -123,11 +123,13 @@
     pointer-events: none;
   }
 
-  &.has-face-direction .face-frame--neutral {
-    opacity: 0;
+  .face-frame--overlay.is-active {
+    z-index: 4;
+    opacity: 1;
   }
 
-  .face-frame--overlay.is-active {
+  .face-frame--overlay.is-previous {
+    z-index: 3;
     opacity: 1;
   }
 }

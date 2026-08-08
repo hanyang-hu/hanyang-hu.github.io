@@ -11,6 +11,7 @@
   var activeDirection = "neutral";
   var queuedPointer = null;
   var animationFrame = null;
+  var transitionDuration = 170;
 
   portrait.querySelectorAll("[data-face-direction]").forEach(function (frame) {
     frames[frame.getAttribute("data-face-direction")] = frame;
@@ -21,15 +22,31 @@
       return;
     }
 
-    if (frames[activeDirection]) {
-      frames[activeDirection].classList.remove("is-active");
+    var previousFrame = frames[activeDirection];
+    var nextFrame = frames[direction];
+
+    Object.keys(frames).forEach(function (name) {
+      if (frames[name] !== previousFrame && frames[name] !== nextFrame) {
+        frames[name].classList.remove("is-active", "is-previous");
+      }
+    });
+
+    if (previousFrame) {
+      previousFrame.classList.remove("is-active");
+      previousFrame.classList.toggle("is-previous", direction !== "neutral");
     }
 
     activeDirection = direction;
-    portrait.classList.toggle("has-face-direction", direction !== "neutral");
 
-    if (frames[direction]) {
-      frames[direction].classList.add("is-active");
+    if (nextFrame) {
+      nextFrame.classList.remove("is-previous");
+      nextFrame.classList.add("is-active");
+    }
+
+    if (previousFrame) {
+      window.setTimeout(function () {
+        previousFrame.classList.remove("is-previous");
+      }, transitionDuration);
     }
   }
 
@@ -43,11 +60,19 @@
       return "neutral";
     }
 
-    if (Math.abs(dx) > Math.abs(dy) * 0.8) {
-      return dx < 0 ? "left" : "right";
-    }
-
-    return dy < 0 ? "up" : "down";
+    var sectors = [
+      "right",
+      "down-right",
+      "down",
+      "down-left",
+      "left",
+      "up-left",
+      "up",
+      "up-right"
+    ];
+    var angle = Math.atan2(dy, dx);
+    var sector = Math.round(angle / (Math.PI / 4));
+    return sectors[(sector + 8) % 8];
   }
 
   function renderDirection() {
@@ -71,7 +96,16 @@
     setDirection("neutral");
   }
 
-  document.addEventListener("pointermove", followPointer, { passive: true });
-  document.addEventListener("pointerleave", resetPortrait);
-  window.addEventListener("blur", resetPortrait);
+  function beginWatching() {
+    document.addEventListener("pointermove", followPointer, { passive: true });
+    document.addEventListener("pointerleave", resetPortrait);
+    window.addEventListener("blur", resetPortrait);
+  }
+
+  var imageFrames = Array.prototype.slice.call(portrait.querySelectorAll(".face-frame"));
+  var decoded = imageFrames.map(function (frame) {
+    return typeof frame.decode === "function" ? frame.decode().catch(function () {}) : Promise.resolve();
+  });
+
+  Promise.all(decoded).then(beginWatching);
 })();
