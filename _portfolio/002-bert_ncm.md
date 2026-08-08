@@ -4,45 +4,49 @@ excerpt: "Group project for HS2914 How to Get Humans and Machines to Talk to Eac
 collection: portfolio
 ---
 
-Link to the code: [GitHub repository](https://github.com/hanyang-hu/HS2914-auto-correction-project).
+[View the code and examples on GitHub](https://github.com/hanyang-hu/HS2914-auto-correction-project).
 
-Although this is a group project, I will mainly discuss the part that has been done by myself in this post: my part is to implement a simplified version of [this paper](https://aclanthology.org/W19-4420.pdf) that combines large language models with the [noisy channel model](https://web.stanford.edu/~jurafsky/slp3/B.pdf) for automatic sentence correction. This is a very simple project, but it is interesting to think of the limitations of this naive approach and appreciate the relevant research that has been conducted in this field to mitigate the issues we discussed. 
+This was a group project on string edit distance. My contribution was a simplified implementation of [BERT-based noisy-channel spelling correction](https://aclanthology.org/W19-4420.pdf). Although the method is deliberately small, it provides a useful setting in which to see how a language-model prior and an explicit error model complement one another.
+
+## Model
 
 We choose [a pre-trained BERT model provided by Hugging Face](https://huggingface.co/docs/transformers/model_doc/bert) with the architecture illustrated below:
 <p align="center">
     <img src="./bert.png" alt="BERT Architecture" width="400"/><br/>
 </p>
-BERT is especially good at "understanding" the meaning of sentences: even if part of the sentence is wrong due to typos, we can mask them and make good predictions as long as the model captures the sentence overall. 
+BERT is especially good at "understanding" the meaning of sentences: even if part of the sentence is wrong due to typos, we can mask them and make good predictions as long as the model captures the sentence overall.
 
-When it comes to the noisy channel model, the log likelihood is defined as follows:
-<p align="center">
+For an observed word $x$ and a candidate correction $c$, I used the following noisy-channel score:
+
 $$
 \begin{aligned}
-\log P(x\,|\,c) + \log Z= 
-\begin{cases} 
-\alpha & \text{if } c = x \\ 
+	\log P(x\mid c) + \log Z =
+\begin{cases}
+\alpha & \text{if } c = x \\
 -\gamma \cdot \log\left(d(c, x)\right) & \text{otherwise}
 \end{cases}
 \end{aligned}
 $$
-</p>
-where $c$ refers to the candidate, $x$ refers to the original word, $d(\cdot, \cdot)$ refers to the [Damerau-Levenshtein edit distance](https://en.wikipedia.org/wiki/Damerau%E2%80%93Levenshtein_distance), and $Z$ is just a normalizing constant that is not important in this context. Intuitively, $\alpha$ controls the preference of the orignal word and $\gamma$ controls the weight of minimzing edit distance (compared to the prior distribution obtained from the LLM).
 
-We could intuitively see the effect of these hyperparameters from the examples below: 
+Here, $d(c,x)$ is the [Damerau-Levenshtein distance](https://en.wikipedia.org/wiki/Damerau%E2%80%93Levenshtein_distance), and $Z$ is a normalizing constant. The parameter $\alpha$ controls the preference for retaining the observed word, while $\gamma$ controls how strongly the likelihood penalizes edit distance. Candidate generation also uses a maximum edit-distance threshold, denoted by $N$ in the implementation.
 
-1. If $\alpha$ is too low, our approach might overcorrect the sentence.
+## What the hyperparameters do
+
+We could intuitively see the effect of these hyperparameters from the examples below:
+
+1. If $\alpha$ is too small, the model may overcorrect.
 
     (a) For example, when $\alpha = 1$ and $\gamma = 8$, we have
 
         > Input: Where should we meat tommorrow?
         > Output: Where should be met tomorrow?
 
-    Modified to $\alpha = 6$, we have 
+    Modified to $\alpha = 6$, we have
 
         > Input: Where should we meat tommorrow?
         > Output: Where should we meet tomorrow?
 
-    **Remark.** In this example, the overcorrection of the word "we" is alleviated by setting a higher $\alpha$. 
+    Raising $\alpha$ prevents the unnecessary replacement of “we.”
 
     (b) However, when $\alpha$ is too high, this approach has a tendency to preserve the original word.
 
@@ -56,9 +60,9 @@ We could intuitively see the effect of these hyperparameters from the examples b
         > Input: The plane tickets is expensive.
         > Output: The plane ticket is expensive.
 
-    Therefore we need to find an appropriate $\alpha$.
+    Thus, an excessively large $\alpha$ creates the opposite problem: the system becomes too conservative.
 
-2. The higher the $\gamma$ is, the more this approach prefers candidates with lower edit distance.
+2. A larger $\gamma$ gives stronger preference to candidates with smaller edit distance.
 
     For example, when $\alpha = 5$ and $\gamma = 1$, we have
 
@@ -70,7 +74,9 @@ We could intuitively see the effect of these hyperparameters from the examples b
         > Input: That is so god!
         > Output: That is so good!
 
-Of course, this very simple approach has many obvious limitations: 
+## Limitations
+
+The repository examples expose several limitations of this simple left-to-right system:
 
 1. Corrected output always has the same number of words as the input, so it cannot handle typos of missing or extra space.
 
@@ -90,10 +96,10 @@ Of course, this very simple approach has many obvious limitations:
         > Intended Output: We are not allowed to do that.
         > Actual Output: We are not about to do that.
 
-4. Words are corrected from left to right, which may cause the model to commit to an early incorrection.
+4. Words are corrected from left to right, so the model may commit to an early mistake.
 
         > Input: The cats is small.
         > Intended Output: The cats are small.
         > Actual Output: The cast is small.
 
-The [paper](https://aclanthology.org/W19-4420.pdf) we are referring to applies beam search to address problem No. 4. For the other issues, we might consider: (a) using a transformer architecture, allowing the decoder to generate sentences without constraints on the length; and (b) implementing more informative likelihood models (e.g. containing knowledge on phonetics).
+The reference paper uses beam search to mitigate the final issue. The other failures suggest two natural extensions: a sequence-to-sequence model that can change the number of tokens, and a richer likelihood that incorporates phonetic similarity rather than relying only on edit distance. The main lesson from this project was not that a small noisy-channel model solves grammatical correction, but that an explicit error model makes the behavior—and the failure modes—much easier to interpret.

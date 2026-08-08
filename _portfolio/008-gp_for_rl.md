@@ -4,35 +4,35 @@ excerpt: "A brief summary of my final-year project at NUS.<br/><img src='/images
 collection: portfolio
 ---
 
-Links to the materials: [report](FYP_REPORT_Hu_Hanyang_Jonathan_Scarlett.pdf) \| [slides](FYP_PRESENTATION_Hu_Hanyang_Jonathan_Scarlett.pdf) \| [GitHub repository](https://github.com/hanyang-hu/gp-mbrl).
+[Report](FYP_REPORT_Hu_Hanyang_Jonathan_Scarlett.pdf) \| [Slides](FYP_PRESENTATION_Hu_Hanyang_Jonathan_Scarlett.pdf) \| [GitHub repository](https://github.com/hanyang-hu/gp-mbrl)
 
 ## Summary
 
-**How can robots learn faster and make better decisions with less trial-and-error?** That was the central question behind my final-year project at NUS, supervised by Prof. Jonathan Scarlett.
+**How can a planning agent learn useful dynamics from limited interaction without making online inference prohibitively expensive?** This was the central question of my final-year study project at NUS, supervised by Prof. Jonathan Scarlett. The work was exploratory: I reproduced and combined ideas from scalable Gaussian-process inference and TD-MPC-style planning, then evaluated several small modifications rather than presenting a finished new algorithm.
 
-Model-based reinforcement learning (MBRL) agents typically rely on deep neural networks to model the dynamics of their environments. Compared to model-free RL, MBRL is often more sample-efficient because it explicitly learns a model of the environment, allowing the agent to plan and evaluate actions before executing them. These neural network models are powerful but can still be sample-hungry and prone to bias. Gaussian Processes (GPs), on the other hand, are flexible, uncertainty-aware models that often shine in low-data regimes. Nevertheless, GPs are notoriously expensive to scale, especially in high-dimensional, real-time planning tasks. My project aimed to explore ways to make GPs practical in these settings.
+Model-based reinforcement learning (MBRL) learns a dynamics model and uses it to evaluate candidate actions before execution. Neural dynamics models scale well but can be data-hungry and biased. Gaussian processes (GPs) provide flexible non-parametric predictions and calibrated uncertainty in low-data regimes, but exact training and inference scale poorly. The project asked where scalable GP approximations could improve a TD-MPC-style planner without losing its practical runtime.
 
 ## Key Ideas and Tricks
 
-1. **Integration with TD-MPC**: Mitigating the computational bottleneck of GP-based planning by requiring fewer model inferences in the iterative trajectory rollouts, as [TD-MPC](https://arxiv.org/abs/2203.04955) does.
+1. **TD-MPC-style planning.** Short latent rollouts reduce the number of expensive model evaluations required during trajectory optimization.
 
-2. **GP-based correction of MLP dynamics**: Using the MLP as a base model and training GPs to correct the MLP predictions (possibly in parallel). This hybrid approach potentially outperforms standalone GPs and uncorrected MLPs.
+2. **GP correction of MLP dynamics.** An MLP provides a scalable base prediction, while independent GPs learn residual corrections that can, in principle, be evaluated in parallel.
 
-3. **Decoupled training-inference pipeline**: Separating offline hyperparameter optimization from online inference to minimize the training overhead of stochastic variational Gaussian processes (SVGPs) while preserving constant-time inference.
+3. **Decoupled training and inference.** Hyperparameters are optimized offline; online updates use variational conditioning so that prediction cost depends on the inducing set rather than the full dataset.
 
-4. **Integration with DKL**: Balancing computational tractability and data efficiency by combining MLP feature extractors with GP modeling. DKL has the potential in mitigating the curse of dimensionality and enhancing the expressive power of standard kernels.
+4. **Deep kernel learning (DKL).** A learned feature map can reduce the burden on the kernel in high-dimensional state-action spaces, at the cost of additional optimization and weaker sample efficiency in some experiments.
 
 ## Some Findings
 
-1. GP-corrected models often matched or outperformed the TD-MPC baseline in standard control tasks, with a small amount of overhead (although it should be parallelizable).
+1. GP-corrected models often matched or outperformed the TD-MPC baseline across the tested continuous-control tasks, with a modest and largely parallelizable runtime overhead.
 
-2. Matérn kernels helped in environments with abrupt, contact-driven dynamics. My understanding is that the spectral density associated with Matérn kernels made it less sensitive to "high-frequency noises" caused by contacts.
+2. Matérn kernels were often more effective in environments with abrupt, contact-driven dynamics. A plausible explanation is that their weaker smoothness assumptions better match these transitions; I regard this as an empirical observation rather than a definitive causal conclusion.
 
-3. DKL typically requires fewer inducing points to achieve the error tolerance (as it facilitates a more structured and data-adaptive feature representation), but sometimes at the cost of additional overhead and sample efficiency.
+3. DKL generally required fewer inducing points to reach a target approximation error, but sometimes introduced extra runtime and reduced sample efficiency.
 
-4. Scaling to more complex environments with higher dimensionality remains challenging. I have explored other approaches, such as local kernel interpolation and a method I refer to as "dynamical local projection", although these remain at a preliminary stage.
+4. Higher-dimensional environments still required many inducing points. I explored local kernel interpolation and a preliminary “dynamical local projection” method, but neither was mature enough to resolve this limitation.
 
 ## Reflections
 
-By the end of the project, I gained a clearer understanding of Gaussian Processes, dispelling some of their mystique. They are simply an alternative to neural networks, to be used judiciously depending on the problem. While methods like GP regression were known to be computationally heavy and prone to the curse of dimensionality, with modern algorithmic and hardware advancements, it is worth revisiting these classical yet elegant approaches and exploring how they can be combined with contemporary methods to achieve improved performance.
+By the end of the project, Gaussian processes had lost some of their mystique. They are not a universally superior alternative to neural networks; they offer a different collection of inductive biases and computational tradeoffs. The experiments suggest that hybrid models are most useful when uncertainty and sample efficiency matter, the effective dimension remains manageable, and the implementation can exploit parallelism. Modern numerical methods make these classical models worth revisiting, but they do not remove the need to choose them judiciously.
 
