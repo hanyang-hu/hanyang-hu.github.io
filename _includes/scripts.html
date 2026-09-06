@@ -1,6 +1,6 @@
 <script src="{{ base_path }}/assets/js/main.min.js"></script>
 
-{% if page.author_profile %}
+{% if page.author_profile and site.enable_avatar_animation %}
   <script src="{{ base_path }}/assets/js/face-follow.js"></script>
 {% endif %}
 
