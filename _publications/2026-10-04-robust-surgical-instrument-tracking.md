@@ -14,4 +14,4 @@ Surgical instrument trackers need reliable visual features, but labeling real en
 
 An extended Kalman filter combines measured robot joint states with detected keypoints, shaft boundaries, and cues from segmentation masks to refine instrument pose and visible joint angles. We smooth the resulting trajectories offline and project them back into the video to generate training labels. On real videos, self-training improved every keypoint metric we evaluated, and the resulting tracker was faster and more accurate than the methods we compared against.
 
-GitHub release pending.
+[Project note](/portfolio/robust-surgical-instrument-tracking/) · GitHub release pending

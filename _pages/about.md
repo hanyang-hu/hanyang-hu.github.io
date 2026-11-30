@@ -11,11 +11,17 @@ I’m a master’s student in Electrical and Computer Engineering at **UC San Di
 
 ## Research Interests
 
-I’m interested in how robots can learn precise motor skills from human demonstrations and use perception and control to adapt those skills as conditions change. I’d like to explore these ideas in multi-step surgical manipulation, dynamic tasks such as racket sports, and human–robot collaboration.
+My research interests span robot learning, perception, and control. I’m interested in how robots can learn a range of motor skills, perform tasks precisely, and adapt to changing conditions through continuous sensing and interaction (for example, adjusting a surgical instrument as tissue moves or timing a racket swing to return a ball).
 
-**I’m actively seeking PhD positions in robot learning, perception, and control**, with a focus on surgical robotics and dynamic, interactive tasks.
+**I’m actively seeking PhD positions in robotics.**
 
 ## Selected Research
+
+<article class="research-entry">
+  <a class="research-entry__thumbnail" href="/portfolio/robust-surgical-instrument-tracking/">
+    <img src="/portfolio/012-robust-surgical-instrument-tracking/cover.png" width="640" height="480" alt="Project note for robust surgical instrument tracking. Detected keypoints and shaft edges overlay a tool in endoscopic video.">
+  </a>
+  <div class="research-entry__details" markdown="1">
 
 ### [Robust Surgical Robotic Instrument Tracking via Sequential Multi-Cue Fusion and Sim-to-Real Self-Training](/publication/robust-surgical-instrument-tracking)
 
@@ -23,7 +29,16 @@ I’m interested in how robots can learn precise motor skills from human demonst
 
 We adapt a feature detector trained on synthetic images to unlabeled endoscopic video. The tracker combines visual cues with robot joint measurements to generate training labels. Self-training improved keypoint detection on real videos, and the resulting tracker was faster and more accurate than prior methods in our tests.
 
-[Preprint](https://arxiv.org/abs/2610.05491) · GitHub release pending
+[Preprint](https://arxiv.org/abs/2610.05491) · [Project note](/portfolio/robust-surgical-instrument-tracking/) · GitHub release pending
+
+  </div>
+</article>
+
+<article class="research-entry">
+  <a class="research-entry__thumbnail" href="/portfolio/rendering-based-surgical-instrument-tracking/">
+    <img src="/portfolio/010-rendering-based-surgical-instrument-tracking/thumbnail.jpg" width="350" height="200" alt="Project note for real-time rendering-based tracking. Rendered instrument silhouettes and a plot show how candidate poses are evaluated and ranked.">
+  </a>
+  <div class="research-entry__details" markdown="1">
 
 ### [Real-time Rendering-based Surgical Instrument Tracking via Evolutionary Optimization](/publication/real-time-surgical-instrument-tracking)
 
@@ -32,6 +47,9 @@ We adapt a feature detector trained on synthetic images to unlabeled endoscopic 
 We use evolutionary optimization and GPU rendering to estimate instrument pose and visible joint angles in real time. The method is faster and more accurate than differentiable-rendering baselines in our tests. It can track instruments without joint readings and handle two instruments at once.
 
 [Paper](https://arxiv.org/abs/2603.11404) · [Project note](/portfolio/rendering-based-surgical-instrument-tracking/)
+
+  </div>
+</article>
 
 ## Background
 

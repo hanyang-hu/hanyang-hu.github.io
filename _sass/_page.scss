@@ -107,6 +107,41 @@
   }
 }
 
+.research-entry {
+  display: grid;
+  align-items: start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+
+  @include breakpoint(720px) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  &__thumbnail {
+    display: block;
+    max-width: 350px;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 7 / 4;
+      object-fit: cover;
+      border-radius: $border-radius;
+    }
+  }
+
+  &__details {
+    h3 {
+      margin-top: 0;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
 .page__hero {
   position: relative;
   margin-bottom: 2em;
