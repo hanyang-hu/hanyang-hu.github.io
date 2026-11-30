@@ -59,6 +59,7 @@ From 2022 to 2024, I led the software team at [NUS Calibur Robotics](https://www
 
 ## Recent Projects
 
+- **[Optimization on Manifolds for Bayesian Optimization](/portfolio/optimization-on-manifolds/).** A MATH 273B project on learning low-dimensional subspaces with Gaussian processes and Stiefel manifold optimization.
 - **[Wasserstein Policy Optimization](/portfolio/wasserstein-policy-optimization/).** A course project reproducing the method’s behavior on Gaussian mixtures and an inverted pendulum.
 - **[Forced Variational Integrator Networks with Unit Quaternions](/portfolio/009-S3FVIN/).** An extension of LieFVINs that accounts for the two unit quaternions that represent each rotation.
 - **[Efficient Gaussian Processes for Model-Based Planning](/portfolio/008-gp_for_rl/).** My NUS capstone on using scalable Gaussian processes to correct learned dynamics models for planning.

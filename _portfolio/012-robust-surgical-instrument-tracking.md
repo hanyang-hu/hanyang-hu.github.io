@@ -1,6 +1,6 @@
 ---
 title: "Robust Surgical Instrument Tracking with Sim-to-Real Self-Training"
-excerpt: "We use a tracker to generate training labels from real endoscopic video and improve a feature detector trained in simulation.<br/><img src='/portfolio/012-robust-surgical-instrument-tracking/cover.png' width='250' height='200' alt='The observation model compares detected and projected keypoints and shaft edges'>"
+excerpt: "We use a tracker to generate training labels from real endoscopic video and improve a feature detector trained in simulation.<br/><img src='/portfolio/012-robust-surgical-instrument-tracking/workflow.png' width='1573' height='596' alt='Full workflow for adapting a surgical instrument tracker to real video through multi-cue fusion and self-training'>"
 collection: portfolio
 permalink: /portfolio/robust-surgical-instrument-tracking/
 ---
@@ -11,7 +11,7 @@ Feature-based tracking can estimate surgical instrument pose quickly, but a dete
 
 ![A detector predicts keypoints, shaft edges, and masks. A filter and smoother combine those cues with robot kinematics, and the estimated trajectory provides labels for fine-tuning.](/portfolio/012-robust-surgical-instrument-tracking/workflow.png)
 
-*The project thumbnail shows the observation model from this workflow, published as Figure 2 of the preprint ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).*
+*Self-training workflow from Figure 2 of the preprint ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).*
 
 ## How the tracker generates training labels
 
