@@ -13,7 +13,7 @@ I’m a master’s student in Electrical and Computer Engineering at **UC San Di
 
 My research interests span robot learning, perception, and control. I’m interested in how robots can learn a range of motor skills, perform tasks precisely, and adapt to changing conditions through continuous sensing and interaction (for example, adjusting a surgical instrument as tissue moves or timing a racket swing to return a ball).
 
-**I’m actively seeking PhD positions in robotics.**
+**I’m actively seeking PhD positions in robotics.** [CV (PDF)](/files/hanyang_hu_cv.pdf)
 
 ## Selected Research
 
@@ -64,4 +64,4 @@ From 2022 to 2024, I led the software team at [NUS Calibur Robotics](https://www
 - **[Forced Variational Integrator Networks with Unit Quaternions](/portfolio/009-S3FVIN/).** An extension of LieFVINs that accounts for the two unit quaternions that represent each rotation.
 - **[Efficient Gaussian Processes for Model-Based Planning](/portfolio/008-gp_for_rl/).** My NUS capstone on using scalable Gaussian processes to correct learned dynamics models for planning.
 
-[All publications](/publications/) · [Projects and blog posts](/portfolio/) · [Resume](/files/hanyang_resume.pdf)
+[All publications](/publications/) · [Projects and blog posts](/portfolio/)
