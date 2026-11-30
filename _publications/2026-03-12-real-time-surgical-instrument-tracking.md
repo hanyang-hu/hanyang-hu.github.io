@@ -14,6 +14,6 @@ Rendering-based tracking is attractive because it directly compares a hypothesiz
 
 Across synthetic and real-world experiments, the method improves both reconstruction accuracy and runtime over differentiable-rendering baselines. In the online comparison reported in the paper, it reaches 43.34 FPS while reducing mask error relative to a particle-filter baseline.
 
-[Read the paper on arXiv](https://arxiv.org/abs/2603.11404) or see the [brief project note](/portfolio/rendering-based-surgical-instrument-tracking/).
+[Paper on arXiv](https://arxiv.org/abs/2603.11404) · [GitHub code](https://github.com/hanyang-hu/online_dvrk_tracking) · [Project note](/portfolio/rendering-based-surgical-instrument-tracking/)
 
 [Download the IROS 2026 poster (PDF)](/files/iros-2026-surgical-instrument-tracking-poster.pdf). The poster includes an expired QR code.

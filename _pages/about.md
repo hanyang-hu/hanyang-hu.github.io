@@ -19,7 +19,7 @@ My research interests span robot learning, perception, and control. I’m intere
 
 <article class="research-entry">
   <a class="research-entry__thumbnail" href="/portfolio/robust-surgical-instrument-tracking/">
-    <img src="/portfolio/012-robust-surgical-instrument-tracking/cover.png" width="640" height="480" alt="Project note for robust surgical instrument tracking. Detected keypoints and shaft edges overlay a tool in endoscopic video.">
+    <img src="/portfolio/012-robust-surgical-instrument-tracking/cover.png" width="250" height="200" alt="Project note for robust surgical instrument tracking. The observation model compares detected and projected keypoints and shaft edges.">
   </a>
   <div class="research-entry__details" markdown="1">
 
@@ -46,7 +46,7 @@ We adapt a feature detector trained on synthetic images to unlabeled endoscopic 
 
 We use evolutionary optimization and GPU rendering to estimate instrument pose and visible joint angles in real time. The method is faster and more accurate than differentiable-rendering baselines in our tests. It can track instruments without joint readings and handle two instruments at once.
 
-[Paper](https://arxiv.org/abs/2603.11404) · [Project note](/portfolio/rendering-based-surgical-instrument-tracking/)
+[Paper](https://arxiv.org/abs/2603.11404) · [GitHub code](https://github.com/hanyang-hu/online_dvrk_tracking) · [Project note](/portfolio/rendering-based-surgical-instrument-tracking/)
 
   </div>
 </article>

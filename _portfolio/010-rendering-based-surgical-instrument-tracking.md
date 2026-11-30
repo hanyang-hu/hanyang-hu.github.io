@@ -5,7 +5,7 @@ collection: portfolio
 permalink: /portfolio/rendering-based-surgical-instrument-tracking/
 ---
 
-[Paper](https://arxiv.org/abs/2603.11404) \| [Publication entry](/publication/real-time-surgical-instrument-tracking)
+[Paper](https://arxiv.org/abs/2603.11404) · [GitHub code](https://github.com/hanyang-hu/online_dvrk_tracking) · [Publication entry](/publication/real-time-surgical-instrument-tracking)
 
 Reliable pose estimation for surgical instruments is difficult for a rather geometric reason: only part of a long articulated tool is visible through the endoscopic camera, while cable-driven joints introduce kinematic offsets that are not well represented by the robot's raw joint readings. Keypoint-based methods can fail under blur, occlusion, and limited training data. Rendering-based methods use stronger geometric information, but conventional gradient-based optimization is often slow and sensitive to initialization.
 
