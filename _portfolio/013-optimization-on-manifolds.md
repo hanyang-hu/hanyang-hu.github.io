@@ -5,7 +5,7 @@ collection: portfolio
 permalink: /portfolio/optimization-on-manifolds/
 ---
 
-[GitHub repository](https://github.com/hanyang-hu/automatic_subspace_determination)
+[Course report (PDF)](/portfolio/013-optimization-on-manifolds/MATH273B_report.pdf) · [GitHub repository](https://github.com/hanyang-hu/automatic_subspace_determination)
 
 I completed this project for UC San Diego’s MATH 273B with Prof. Melvin Leok. An expensive black-box function can have many inputs but vary mainly along a few directions. I wanted to know whether a Gaussian process could learn those directions from the data it collects during Bayesian optimization.
 
@@ -26,7 +26,21 @@ $$
 W_t-\eta Z_t=QR,\qquad W_{t+1}=Q.
 $$
 
-Here $Q$ has orthonormal columns and $R$ is upper triangular with a positive diagonal, which fixes the signs of the columns of $Q$. The **composite Gaussian process kernel** combines a kernel in the learned subspace with a weighted full-space term to capture variation outside that subspace.
+Here $Q$ has orthonormal columns and $R$ is upper triangular with a positive diagonal, which fixes the signs of the columns of $Q$.
+
+## The composite kernel
+
+The **composite Gaussian process kernel** combines similarity in the learned subspace with similarity in the original input space. For two inputs $$x$$ and $$x'$$, the report defines the kernel in Eq. (3.1).
+
+$$
+k_{\mathrm{ASD}}(x,x')
+=k_\theta(W^\top x,W^\top x')
++\varepsilon\,k_{\theta'}(x,x').
+$$
+
+The first term compares the projected coordinates $$W^\top x$$ and $$W^\top x'$$. The second compares the original inputs. Both terms use **radial basis function (RBF) kernels** by default, with separate lengthscales. If two inputs project to the same point, the first term treats them as identical. The second can still distinguish them using the original coordinates.
+
+The positive weight $$\varepsilon$$ controls the contribution of the full-space term. A **half-Cauchy prior** favors small weights while allowing larger values when the data support variation outside the learned subspace.
 
 ## What the experiments showed
 

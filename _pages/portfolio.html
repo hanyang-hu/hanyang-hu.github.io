@@ -11,6 +11,9 @@ Research notes, course projects, and independent studies in robotics, machine le
 
 
 {% assign projects = site.portfolio | sort: "path" | reverse %}
+{% assign featured_projects = projects | where: "featured", true %}
+{% assign other_projects = projects | where_exp: "project", "project.featured != true" %}
+{% assign projects = featured_projects | concat: other_projects %}
 {% for post in projects %}
   {% include archive-single.html %}
 {% endfor %}

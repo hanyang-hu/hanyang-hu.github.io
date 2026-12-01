@@ -2,6 +2,7 @@
 title: "Robust Surgical Instrument Tracking with Sim-to-Real Self-Training"
 excerpt: "We use a tracker to generate training labels from real endoscopic video and improve a feature detector trained in simulation.<br/><img src='/portfolio/012-robust-surgical-instrument-tracking/workflow.png' width='1573' height='596' alt='Full workflow for adapting a surgical instrument tracker to real video through multi-cue fusion and self-training'>"
 collection: portfolio
+featured: true
 permalink: /portfolio/robust-surgical-instrument-tracking/
 ---
 
