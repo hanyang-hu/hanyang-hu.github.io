@@ -15,19 +15,19 @@ Feature-based tracking can estimate surgical instrument pose quickly, but a dete
 
 ## How the tracker generates training labels
 
-We first train a detector on rendered images. On unlabeled real video, an **extended Kalman filter** combines detected keypoints, shaft edges, and mask cues with robot joint measurements to estimate the instrument’s pose and visible joint angles.
+We first train a detector on rendered images. On unlabeled real video, an **extended Kalman filter (EKF)** combines detected keypoints, shaft edges, and mask cues with robot joint measurements to estimate the instrument’s pose and visible joint angles. Algorithm 1 of the preprint gives the update in **information form**, where each accepted cue contributes according to its measurement uncertainty.
 
-For one frame, let $x^-$ be the predicted state and $P^-$ its covariance. For each matched cue $i$, $z_i$ is the detection, $h_i(x^-)$ is the feature predicted from the instrument geometry, and $R_i$ is the detection covariance. The filter linearizes the prediction with the Jacobian $H_i$ of $h_i$ at $x^-$ and finds a state correction $\delta$ by **uncertainty-weighted least squares**.
+**Intuition for the multi-cue EKF update.** With the cue matches fixed, one linearized correction can be understood as an uncertainty-weighted least-squares problem. Let $$x^-$$ be the predicted state and $$P^-$$ its covariance. For each accepted cue $$i$$, $$z_i$$ is the detection, $$h_i(x^-)$$ is the predicted feature, $$R_i$$ is the detection covariance, and $$H_i$$ is the Jacobian of $$h_i$$ at $$x^-$$. The equivalent objective for the state correction $$\delta$$ is
 
 $$
 \min_{\delta}\;
-\|\delta\|_{(P^-)^{-1}}^2
-+\sum_i\|z_i-h_i(x^-)-H_i\delta\|_{R_i^{-1}}^2.
+\lVert\delta\rVert_{(P^-)^{-1}}^2
++\sum_i\lVert z_i-h_i(x^-)-H_i\delta\rVert_{R_i^{-1}}^2.
 $$
 
-Here $\|v\|_A^2=v^\top A v$ is the squared length weighted by the matrix $A$. The first term keeps the corrected state $x^-+\delta$ close to the prediction. The second moves it toward the detections. A diffuse keypoint heatmap gives a larger covariance, so the corresponding discrepancy has less influence on the update.
+Here $$\lVert v\rVert_A^2=v^\top A v$$ is the squared length weighted by the matrix $$A$$. The first term penalizes departures from the predicted state, and the second penalizes disagreement with the detections. A diffuse keypoint heatmap gives a larger covariance, so the corresponding discrepancy has less influence on the correction.
 
-An offline **Rauch–Tung–Striebel smoother** uses later frames to refine earlier state estimates. We then project the smoothed instrument geometry back into each image to generate **pseudo-labels** for keypoints, shaft edges, and masks. We use a **confidence weight** $c_t$ to control how much each frame $t$ contributes to fine-tuning.
+An offline **Rauch–Tung–Striebel smoother** uses later frames to refine earlier state estimates. We then project the smoothed instrument geometry back into each image to generate **pseudo-labels** for keypoints, shaft edges, and masks. We use a **confidence weight** $$c_t$$ to control how much each frame $$t$$ contributes to fine-tuning.
 
 $$
 c_t=\exp\!\left[
@@ -36,7 +36,14 @@ c_t=\exp\!\left[
 \right].
 $$
 
-To compute $d_t^{\mathrm{kp}}$ and $d_t^{\mathrm{edge}}$, we measure each cue's distance $\|z_i-h_i(x_t^{\mathrm{sm}})\|_{R_i^{-1}}$ using the smoothed state $x_t^{\mathrm{sm}}$ and average separately over keypoints and shaft edges. The positive scales $\sigma_{\mathrm{kp}}$ and $\sigma_{\mathrm{edge}}$ set how quickly confidence falls as those discrepancies grow. Frames with too few matched keypoints or confidence below a threshold receive zero weight during fine-tuning.
+To compute $$d_t^{\mathrm{kp}}$$ and $$d_t^{\mathrm{edge}}$$, we compare detections with features projected from the smoothed state $$x_t^{\mathrm{sm}}$$. For each matched cue, the covariance-normalized distance $$d_i$$ is
+
+$$
+d_i=\sqrt{r_i^\top R_i^{-1}r_i},
+\qquad r_i=z_i-h_i(x_t^{\mathrm{sm}}).
+$$
+
+We average these distances separately over keypoints and shaft edges. The positive scales $$\sigma_{\mathrm{kp}}$$ and $$\sigma_{\mathrm{edge}}$$ set how quickly confidence falls as those discrepancies grow. Frames with too few matched keypoints or confidence below a threshold receive zero weight during fine-tuning.
 
 ## Tracking results
 

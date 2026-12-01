@@ -36,4 +36,10 @@ I compared four Gaussian process models on synthetic Ackley, Lévy, and Rastrigi
 
 *Lower Grassmann distance means closer agreement with the true subspace. Figure 5(b) from my course report.*
 
-One follow-up I discussed with Prof. Leok was using **Hamiltonian Monte Carlo** on the Stiefel manifold to account for uncertainty in the embedding when data are scarce. With only a few objective evaluations, several different subspaces can explain the observed values while giving different predictions at untested points. Sampling projection matrices from their posterior on the Stiefel manifold would keep their columns orthonormal. Averaging the Gaussian process predictions over those samples would carry uncertainty about which directions matter into the choice of where to evaluate next.
+## Sampling plausible subspaces
+
+With only a few evaluations, two subspaces can explain the observed values equally well and still disagree about which point to try next. One follow-up I discussed with Prof. Leok was using **Hamiltonian Monte Carlo (HMC)** to sample several plausible embeddings and carry that disagreement into the optimizer's decisions.
+
+HMC uses short simulations of motion to propose new embeddings. Each simulation starts at the current embedding matrix with a randomly chosen direction and speed. As the matrix moves, gradients tell the sampler how the probability of an embedding changes. An accept-or-reject check lets the sampler spend more time among embeddings that are better supported by the data and the prior assumptions. Simulating the motion on the **Stiefel manifold** keeps the matrix columns orthonormal, so each proposal still represents a valid embedding.
+
+Each sampled embedding would give a Gaussian process prediction for an untested point. Combining those predictions would account for uncertainty within each model and for disagreement about which directions matter. The optimizer could then use that combined uncertainty, along with the predicted value, to decide where to evaluate next.
