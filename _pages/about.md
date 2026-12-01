@@ -23,7 +23,7 @@ My research interests span robot learning, perception, and control. I’m intere
   </a>
   <div class="research-entry__details" markdown="1">
 
-### [Robust Surgical Robotic Instrument Tracking via Sequential Multi-Cue Fusion and Sim-to-Real Self-Training](/publication/robust-surgical-instrument-tracking)
+### [Robust Surgical Robotic Instrument Tracking via Sequential Multi-Cue Fusion and Sim-to-Real Self-Training](/portfolio/robust-surgical-instrument-tracking/)
 
 *Hanyang Hu, Zekai Liang, Florian Richter, and Michael C. Yip · arXiv preprint, 2026*
 
@@ -40,7 +40,7 @@ We adapt a feature detector trained on synthetic images to unlabeled endoscopic 
   </a>
   <div class="research-entry__details" markdown="1">
 
-### [Real-time Rendering-based Surgical Instrument Tracking via Evolutionary Optimization](/publication/real-time-surgical-instrument-tracking)
+### [Real-time Rendering-based Surgical Instrument Tracking via Evolutionary Optimization](/portfolio/rendering-based-surgical-instrument-tracking/)
 
 *Hanyang Hu, Zekai Liang, Florian Richter, and Michael C. Yip · IROS 2026*
 
@@ -53,7 +53,7 @@ We use evolutionary optimization and GPU rendering to estimate instrument pose a
 
 ## Background
 
-I earned a BSc (Honours) in Mathematics at the **National University of Singapore (NUS)**, where I received the [Ho Family Prize](https://www.math.nus.edu.sg/2025/06/30/meet-hu-hanyang/) as the best overall student in applied mathematics. I took part in the [Special Programme in Mathematics](https://www.math.nus.edu.sg/ug/spm/) and worked with Prof. [Jonathan Scarlett](https://www.comp.nus.edu.sg/~scarlett/) on high-dimensional Bayesian optimization and efficient Gaussian processes for model-based planning.
+I earned a BSc (Honours) in Mathematics at the **National University of Singapore (NUS)**, where I received the [Ho Family Prize](https://www.math.nus.edu.sg/2025/06/30/meet-hu-hanyang/) as the **best overall student in applied mathematics**. I took part in the [Special Programme in Mathematics](https://www.math.nus.edu.sg/ug/spm/) and worked with Prof. [Jonathan Scarlett](https://www.comp.nus.edu.sg/~scarlett/) on high-dimensional Bayesian optimization and efficient Gaussian processes for model-based planning.
 
 From 2022 to 2024, I led the software team at [NUS Calibur Robotics](https://www.linkedin.com/company/nuscaliburrobotics/posts/?feedView=all), where I coordinated data collection and developed perception, localization, and planning systems.
 

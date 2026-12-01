@@ -58,7 +58,7 @@ $$
 }
 $$
 
-where $x_t$ and $p_t$ are computed from $u$, and $S[u] = \int_{t_0}^{t_1} H(t, x_t, p_t, u^\prime)\,dt$. Thus, a sufficiently small perturbation that increases the integrated Hamiltonian yields an improved control.
+Here $x_t$ and $p_t$ are computed from the current control $u$. For a candidate control $v$, define $S[v]=\int_{t_0}^{t_1}H(t,x_t,p_t,v(t))\,dt$. The bound guarantees improvement when the increase in $S$ exceeds the quadratic penalty.
 
 ## Neural ODE
 
@@ -84,7 +84,7 @@ where $\theta(t) \equiv \theta$ is a constant and $g(t, x(t), \theta(t)) = f(t, 
 
 $$
 \displaylines{
-    \theta_{\text{next}} \gets \theta + \eta \nabla_\theta J(\theta)
+    \theta_{\text{next}} \gets \theta - \eta \nabla_\theta J(\theta)
 }
 $$
 
@@ -92,40 +92,15 @@ where
 
 $$
 \displaylines{
-    \nabla_\theta J(\theta) = \int_{t_0}^{t_1}p(t)^\top \nabla_\theta g(t, x(t), \theta)dt \\\
+    \nabla_\theta J(\theta) = -\int_{t_0}^{t_1}p(t)^\top \nabla_\theta g(t, x(t), \theta)dt \\\
     \text{ s.t.} \qquad \dot{x}(t) = \nabla_p H(t, x(t), p(t), \theta), \qquad x(0)=x_0 \\\
     \qquad \qquad \dot{p}(t) =-\nabla_x H(t, x(t), p(t), \theta), \qquad p(T)=-\nabla_x\Phi(x(T))
 }
 $$
 
-with $H(t, x, p, \theta) = p^\top g(t, x, \theta)$. We may observe that this is equivalent to a variant of the MSA using the steepest ascent.
+Here $H(t,x,p,\theta)=p^\top g(t,x,\theta)$. The same parameter vector $\theta$ controls the entire trajectory, so each update sums the contributions from all time steps. An interior optimum makes that integrated gradient zero.
 
-By the PMP, the optimal parameter $\theta^\ast$ satisfies
-
-$$
-\displaylines{
-    \dot{x}^\ast(t) = \nabla_p H(t, x^\ast(t), p^\ast(t), \theta^\ast), \qquad x^\ast(0)=x_0 \\\
-    \dot{p}^\ast(t) =-\nabla_x H(t, x^\ast(t), p^\ast(t), \theta^\ast), \qquad p^\ast(T)=-\nabla_x\Phi(x^\ast(T)) \\\
-    H(t, x^\ast(t), p^\ast(t), \theta^\ast) \geq H(t, x^\ast(t), p^\ast(t), \theta)
-    \qquad \text{for all }\theta \in \Theta\text{ and a.e. }t \in [0,T].
-}
-$$
-
-Notice that the last condition necessarily requires
-
-$$
-\displaylines{
-    \int_{t_0}^{t_1}H(t, x^\ast(t), p^\ast(t), \theta^\ast)dt \geq \int_{t_0}^{t_1}H(t, x^\ast(t), p^\ast(t), \theta)dt \qquad (\text{for all } \theta \in \Theta).
-}
-$$
-
-Some intuitions behind our focus on this relaxed condition could be:
-
-1. From the improvement guarantee aforementioned, we only need to locally optimize the integral of the Hamiltonian;
-
-2. Assuming we are using the MSA to solve this converted problem, since we want the neural network parameters to be a constant, we could average the updated parameters at different timesteps, which results in an integral.
-
-Consequently, it makes sense to use the following gradient update rule with learning rate $\eta$
+Holding the current state and co-state trajectories fixed, we can write the update as ascent on the integrated Hamiltonian.
 
 $$
 \displaylines{
@@ -133,15 +108,15 @@ $$
 }
 $$
 
-Interchanging integration and differentiation shows that this is equivalent to the adjoint-sensitivity update for a Mayer problem. A Bolza problem adds a nonzero running cost, which can be interpreted as a regularization term.
+In the Bolza problem, the running cost contributes to the Hamiltonian and its gradient.
 
 ## Hamilton-Jacobi-Bellman Equation
 
-The PMP is a necessary condition for optimal control, a sufficient condition could be the **Hamilton-Jacobi-Bellman (HJB) equations**. It is similar to the Bellman equations in the context of reinforcement learning. Firstly, we need to define the value function
+The **Hamilton-Jacobi-Bellman (HJB) equation** characterizes the value function. It is the continuous-time counterpart of the Bellman equation in reinforcement learning.
 
 $$
 \displaylines{
-V(s, z) = \inf_{u} \int_{s}^{t_1} L(t, x(t), \theta(t))dt + \Phi(x(t_1)) \\\
+V(s, z) = \inf_{u} \left\{\int_{s}^{t_1} L(t, x(t), u(t))dt + \Phi(x(t_1))\right\} \\\
 \text{ s.t. } \quad \dot{x}(t) = f(t, x(t), u(t)) \quad \text{ and } \quad x(s) = z.
 }
 $$
@@ -150,7 +125,7 @@ The value function $V(s,z)$ is the minimum cost attainable from state $z$ at tim
 
 The HJB equation is given by
 \\[
-\partial_t V(t, x) + \inf_{u}\{L(t, x, u) + [\nabla_x V(t, x)]^\top f(t, x, u)\} \quad \text{ s.t. } \quad V(t_1, x) = \Phi(x).
+\partial_t V(t, x) + \inf_{u}\{L(t, x, u) + [\nabla_x V(t, x)]^\top f(t, x, u)\}=0,\qquad V(t_1, x) = \Phi(x).
 \\]
 The PMP and HJB formulations are closely related. Along an optimal trajectory, the co-state can be identified with $p=-\nabla_x V(t,x)$; this is the **adjoint** appearing in the [Neural ODE](https://arxiv.org/abs/1806.07366) paper under the sign convention used here.
 
@@ -170,7 +145,7 @@ The quadratic value function $V(t,x)=x^\top P(t)x$ satisfies the HJB equation wh
 \\[
     \dot{P}(t) = -P(t)A(t)-A^\top(t)P(t)-Q(t)+P(t)B(t)R^{-1}(t)B^\top(t)P(t), \quad P(T)=M.
 \\]
-satisfies the HJB equations for the LQR problem. Furthermore, the optimal control $u^\ast$ could be extracted by
+The optimal control is then
 \\[
     u^\ast(t) = -R^{-1}(t)B^\top(t)P(t)x^\ast(t).
 \\]
@@ -228,7 +203,7 @@ Additionally, **physics-informed neural networks (PINNs)** could be another deep
 
 $$
 \displaylines{
-    \inf_{u \in \mathbb{R}^m}\left\{L(t, u, x) + \left[\partial_x V(t, x)\right]^\top f(t, u, x)\right\}
+    \inf_{u \in \mathbb{R}^m}\left\{L(t, x, u) + \left[\nabla_x V(t, x)\right]^\top f(t, x, u)\right\}
 }
 $$
 
@@ -236,7 +211,7 @@ may be intractable for automatic differentiation. One can instead learn a parame
 
 $$
 \displaylines{
-    L(t, u_\theta(t), x) + \left[\partial_x V(t, x)\right]^\top f(t, u_\theta(t), x)
+    L(t, x, u_\theta(t)) + \left[\nabla_x V(t, x)\right]^\top f(t, x, u_\theta(t))
 }
 $$
 

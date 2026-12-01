@@ -11,18 +11,32 @@ I completed this study project for MATH 277A at UC San Diego, taught by Prof. Xi
 
 ## Why transport a policy?
 
-Ordinary policy gradient improves a stochastic policy by reweighting the log-likelihood of sampled actions according to scalar value estimates. Deterministic policy gradient instead differentiates the critic with respect to the action, which uses local geometry in action space but requires a deterministic policy and a separate exploration mechanism. WPO combines aspects of both viewpoints: it retains a stochastic policy while moving its probability mass along directions determined by the action-value gradient.
+Ordinary policy gradient improves a **stochastic policy** by reweighting the log-likelihood of sampled actions according to scalar value estimates. Deterministic policy gradient instead differentiates the critic with respect to the action, which uses local geometry in action space but requires a deterministic policy and a separate exploration mechanism. WPO retains a stochastic policy while moving its probability mass along directions determined by the **action-value gradient**.
 
-For a fixed state $s$, regard $\pi(\cdot\mid s)$ as a probability measure over actions. Informally, its Wasserstein gradient flow follows the continuity equation
+For a fixed state $s$, let $\pi_t(a\mid s)$ be the density of action $a$ at optimization time $t$. The action value $Q^{\pi_t}(s,a)$ is the expected discounted return from taking $a$ in state $s$ and then following $\pi_t$. The **Wasserstein gradient flow** follows a **continuity equation** in action space.
 
 $$
 \partial_t\pi_t(a\mid s)
 + \nabla_a\!\cdot\!\left(\pi_t(a\mid s)\,\nabla_a Q^{\pi_t}(s,a)\right)=0.
 $$
 
-This equation describes probability mass being transported in action space along the velocity field $\nabla_a Q^{\pi_t}(s,a)$. Unlike pointwise likelihood reweighting, the update knows that nearby actions are geometrically related.
+The divergence term measures the net flow of probability out of a region. To see what the flow does to one action, take a small step of size $\eta>0$ along its velocity.
 
-With a parameterized policy $\pi_\theta$, the functional transport direction must be projected back onto the finite-dimensional parameter space. The resulting WPO update combines mixed derivatives of the policy log-density with the critic's action gradient, together with a Fisher-type preconditioner. For a diagonal Gaussian policy, the repository uses a simplified analytic scaling that avoids constructing the full neural-network Fisher matrix.
+$$
+a_{\mathrm{new}}=a+\eta\,\nabla_a Q^{\pi_t}(s,a).
+$$
+
+For example, if the value of a scalar action is $Q(a)=-a^2/2$, this step gives $a_{\mathrm{new}}=(1-\eta)a$. With $0<\eta<1$, the entire action distribution contracts toward the optimum at zero.
+
+For a policy $\pi_\theta$ parameterized by $\theta$, WPO approximates that transport by changing the parameters. At the fixed state $s$, let $g_\theta(a)=\nabla_\theta\log\pi_\theta(a\mid s)$ be the gradient of the log-density with respect to the parameters. Let $J_a g_\theta(a)$ be its Jacobian with respect to the action. The **Fisher information matrix** is $F_\theta=\mathbb{E}[g_\theta(a)g_\theta(a)^\top]$, where the expectation is over actions from the current policy. When $F_\theta$ is invertible, the update uses its inverse to scale the step.
+
+$$
+\Delta\theta
+=\eta F_\theta^{-1}\,
+\mathbb{E}\!\left[J_a g_\theta(a)\,\nabla_a Q^{\pi_\theta}(s,a)\right].
+$$
+
+The mixed derivative converts a direction in action space into a direction in parameter space. The Fisher matrix scales the step according to how sensitive the policy distribution is to changes in its parameters. For a diagonal Gaussian policy, the repository uses a simplified analytic scaling that avoids constructing the full neural-network Fisher matrix.
 
 ## Experiments
 

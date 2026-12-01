@@ -3,6 +3,7 @@ title: "Real-time Rendering-based Surgical Instrument Tracking via Evolutionary 
 collection: publications
 category: conferences
 permalink: /publication/real-time-surgical-instrument-tracking
+project_url: /portfolio/rendering-based-surgical-instrument-tracking/
 excerpt: "A real-time framework for jointly estimating surgical-instrument pose and visible joint configurations using CMA-ES and GPU-batched rendering."
 date: 2026-03-12
 venue: "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)"

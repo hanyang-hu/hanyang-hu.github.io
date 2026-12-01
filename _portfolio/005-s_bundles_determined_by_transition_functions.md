@@ -30,8 +30,8 @@ Let $\phi_\alpha: \pi_0^{-1}(U_\alpha) \to U_\alpha \times K^r$ and $\psi_\alpha
 \\[f(v) = (\psi_\alpha^{-1} \circ \phi_\alpha)(v) \in \pi_1^{-1}(U_\alpha) \subset E_1\\]
 for all $v \in \pi_0^{-1}(U_\alpha)$. We shall verify that $f$ is well-defined.
 
-For all $v \in \pi_0^{-1}(U_\alpha) \cap \pi_0^{-1}(U_\beta) \not= \emptyset$, let $(x, w) = \phi_\beta(v)$ where $v \in E_{0,x}$ and $w \in K^r$, then
-\\[(\psi_\alpha\circ\psi_\beta^{-1})(\phi_\beta(v)) = (\psi_\alpha\circ\psi_\beta^{-1})(x, w) = (x, g_{\beta\alpha}(x)w) = \phi_\alpha(v).\\]
+For $v \in \pi_0^{-1}(U_\alpha\cap U_\beta)$, write $\phi_\beta(v)=(x,w)$. Both bundles use $g_{\alpha\beta}$ to convert coordinates from the $\beta$ chart to the $\alpha$ chart.
+\\[(\psi_\alpha\circ\psi_\beta^{-1})(\phi_\beta(v)) = (\psi_\alpha\circ\psi_\beta^{-1})(x, w) = (x, g_{\alpha\beta}(x)w) = \phi_\alpha(v).\\]
 Consequently, we have $(\psi_\alpha^{-1} \circ \phi_\alpha)(v) = (\psi_\beta^{-1} \circ \phi_\beta)(v)$, i.e. $f$ is indeed well-defined.
 
 It is easy to verify that $f: E_0 \to E_1$ is bijective (the inverse is $f^{-1}(v) = (\phi_\alpha^{-1}\circ \psi_\alpha)(v)$ for $v \in \pi_1^{-1}(U_\alpha)$) and is an $\mathcal{S}$-isomorphism (since $\phi_\alpha, \psi_\alpha$ are $\mathcal{S}$-isomorphisms).

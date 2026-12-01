@@ -25,7 +25,7 @@ This update can be interpreted as a feed-forward computation graph. More general
 
 ## Forced systems and unit quaternions
 
-Robotic systems also contain damping and control inputs. **Forced Variational Integrator Networks (FVINs)** extend VINs by learning these external forces. Forced variational integrators are generally neither symplectic nor momentum preserving; the external forcing breaks the corresponding conservation laws. They remain useful because the unforced part of the dynamics still provides a strong structural prior.
+Robotic systems also contain damping and control inputs. **Forced Variational Integrator Networks (FVINs)** extend VINs by learning these external forces. Forcing can break symplecticity and momentum preservation. Forces orthogonal to the symmetry directions preserve the corresponding discrete momentum. The unforced part of the dynamics still provides a strong structural prior.
 
 The implementation extends LieFVINs from $\mathrm{SO}(3)$-based rotation matrices to the unit-quaternion group $S^3$. Unit quaternions use four coordinates instead of nine, but they double-cover rotations: $q$ and $-q$ represent the same physical attitude. I therefore enforce sign invariance in every learned component,
 
@@ -33,7 +33,7 @@ $$
 J(q)=J(-q),\qquad U(q)=U(-q),\qquad F^{\pm}(q,u)=F^{\pm}(-q,u).
 $$
 
-Without this constraint, the network may assign different inertia, potential, or forcing to the same rotation. In the planar-pendulum experiment, the sign-invariant model trained more stably and reached a comparable loss in roughly half as many iterations as the rotation-matrix baseline.
+Without this constraint, the network may assign different inertia, potential, or forcing to the same rotation. In the planar-pendulum experiment, the sign-invariant model converged faster and more stably than the rotation-matrix baseline.
 
 ## A useful hybrid
 

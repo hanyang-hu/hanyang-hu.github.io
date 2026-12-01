@@ -3,6 +3,7 @@ title: "Robust Surgical Robotic Instrument Tracking via Sequential Multi-Cue Fus
 collection: publications
 category: preprints
 permalink: /publication/robust-surgical-instrument-tracking
+project_url: /portfolio/robust-surgical-instrument-tracking/
 excerpt: "A method for adapting surgical instrument tracking to unlabeled endoscopic video using visual cues and robot joint measurements. GitHub release pending."
 date: 2026-10-04
 venue: "arXiv preprint"

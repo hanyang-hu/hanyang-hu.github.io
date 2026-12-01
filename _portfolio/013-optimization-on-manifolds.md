@@ -11,7 +11,22 @@ I completed this project for UC San Diego’s MATH 273B with Prof. Melvin Leok. 
 
 ## Learning the subspace
 
-I represented the subspace with a projection matrix whose columns are orthonormal. These matrices form the Stiefel manifold. I implemented an Adam update that projects its search direction into the tangent space and uses a QR retraction to keep the updated matrix orthonormal. The composite Gaussian process kernel combines a kernel in the learned subspace with a weighted full-space term to capture variation outside that subspace.
+I represented the subspace with a matrix $W\in\mathbb{R}^{D\times d}$, where $D$ is the input dimension and $d$ is the subspace dimension. Its columns form an orthonormal basis, so $W^\top W=I_d$ and $W^\top x$ gives the low-dimensional coordinates of an input $x$. The set of these matrices is the **Stiefel manifold**.
+
+Given the current matrix $W_t$, Adam computes the direction $A_t=\hat m_t/(\sqrt{\hat v_t}+\epsilon)$ elementwise. Here $\hat m_t$ and $\hat v_t$ are bias-corrected running averages of the gradient and its square, and $\epsilon>0$ keeps the denominator away from zero. I use a **tangent-space projection** to obtain a direction $Z_t$ that preserves orthonormality to first order.
+
+$$
+Z_t=A_t-W_t\operatorname{sym}(W_t^\top A_t),
+\qquad \operatorname{sym}(B)=\tfrac12(B+B^\top).
+$$
+
+The projected direction satisfies $W_t^\top Z_t+Z_t^\top W_t=0$, so the linear change in $W_t^\top W_t$ vanishes. For a step size $\eta>0$, the **QR retraction** restores exact orthonormality after the step.
+
+$$
+W_t-\eta Z_t=QR,\qquad W_{t+1}=Q.
+$$
+
+Here $Q$ has orthonormal columns and $R$ is upper triangular with a positive diagonal, which fixes the signs of the columns of $Q$. The **composite Gaussian process kernel** combines a kernel in the learned subspace with a weighted full-space term to capture variation outside that subspace.
 
 ## What the experiments showed
 
@@ -21,4 +36,4 @@ I compared four Gaussian process models on synthetic Ackley, Lévy, and Rastrigi
 
 *Lower Grassmann distance means closer agreement with the true subspace. Figure 5(b) from my course report.*
 
-One follow-up I discussed with Prof. Leok was using Hamiltonian Monte Carlo on the Stiefel manifold to account for uncertainty in the embedding when data are scarce.
+One follow-up I discussed with Prof. Leok was using **Hamiltonian Monte Carlo** on the Stiefel manifold to account for uncertainty in the embedding when data are scarce. With only a few objective evaluations, several different subspaces can explain the observed values while giving different predictions at untested points. Sampling projection matrices from their posterior on the Stiefel manifold would keep their columns orthonormal. Averaging the Gaussian process predictions over those samples would carry uncertainty about which directions matter into the choice of where to evaluate next.
