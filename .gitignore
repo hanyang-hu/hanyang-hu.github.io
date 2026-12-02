@@ -2,7 +2,7 @@
 _site/
 .sass-cache/
 
-# Ignore the directory for local files during development
+# Keep private source documents and local development files out of Git.
 local/
 
 # Ignore the Gemfile that is generated

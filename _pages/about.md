@@ -7,13 +7,13 @@ redirect_from:
   - /about.html
 ---
 
-I’m a master’s student in Electrical and Computer Engineering at **UC San Diego**, specializing in Intelligent Systems, Robotics & Control. At the [Advanced Robotics and Controls Lab](https://ucsdarclab.com/), I use endoscopic video to estimate surgical instrument pose and joint angles in real time. I also work on visual servoing, which uses camera feedback to guide instrument motion.
+I’m a master’s student in Electrical and Computer Engineering at **UC San Diego**, specializing in Intelligent Systems, Robotics & Control. I work with Prof. Michael C. Yip in the [Advanced Robotics and Controls Lab](https://ucsdarclab.com/), where I use endoscopic video to estimate surgical instrument pose and joint angles in real time. I also work on visual servoing, which uses camera feedback to guide instrument motion.
 
 ## Research Interests
 
 My research interests span robot learning, perception, and control. I’m interested in how robots can learn diverse motor skills and execute them precisely and adaptively in dynamic environments (for example, adapting suture plans to tissue deformation or adjusting racket motions to incoming ball trajectories).
 
-**I’m actively seeking PhD positions in robotics.** [CV (PDF)](/files/hanyang_hu_cv.pdf)
+**I’m actively seeking PhD positions in robotics.** [CV]({{ '/cv/' | relative_url }})
 
 ## Selected Research
 
