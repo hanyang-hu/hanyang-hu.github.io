@@ -13,7 +13,7 @@ I’m a master’s student in Electrical and Computer Engineering at **UC San Di
 
 My research interests span robot learning, perception, and control. I’m interested in how robots can learn diverse motor skills and execute them precisely and adaptively in dynamic environments (for example, adapting suture plans to tissue deformation or adjusting racket motions to incoming ball trajectories).
 
-**I’m actively seeking PhD positions in robotics.** [CV]({{ '/cv/' | relative_url }})
+**I’m actively seeking PhD positions in robotics.** [CV (PDF)]({{ '/files/hanyang_hu_cv.pdf' | relative_url }})
 
 ## Selected Research
 

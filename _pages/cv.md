@@ -13,7 +13,7 @@ author_profile: true
 
 ### Advanced Robotics and Controls Lab, UC San Diego
 
-May 2025 to present · Advisor Michael C. Yip
+Advisor Michael C. Yip
 
 - [Real-time surgical instrument tracking]({{ '/portfolio/rendering-based-surgical-instrument-tracking/' | relative_url }}). Combined evolutionary optimization, batched rendering, and temporal filtering to estimate instrument pose and joint angles from monocular video at 43.34 frames per second. The method supports two instruments and can operate without joint measurements.
 - [Robust surgical instrument tracking]({{ '/portfolio/robust-surgical-instrument-tracking/' | relative_url }}). Adapted a synthetic-trained feature detector to unlabeled endoscopic video using tracker-generated labels. On SurgPose, fusing video cues with robot kinematics reduced mean reprojection error from 20.53 to 9.23 pixels and ran 6.2 times as fast as the rendering baseline.
@@ -23,7 +23,6 @@ May 2025 to present · Advisor Michael C. Yip
 May 2024 to April 2025 · Advisor Jonathan Scarlett
 
 - [Efficient Gaussian Processes for Model-Based Planning]({{ '/portfolio/008-gp_for_rl/' | relative_url }}). Used scalable Gaussian processes to correct predictions from learned dynamics models for online planning.
-- [Unstructured High-Dimensional Bayesian Optimization]({{ '/portfolio/004-unstructured_highdim_bo/' | relative_url }}). Evaluated methods for adapting Gaussian process length scales during Bayesian optimization.
 
 ## Publications
 
