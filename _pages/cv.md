@@ -49,5 +49,5 @@ May 2024 to April 2025 · Advisor Jonathan Scarlett
 
 ## Technical Skills
 
-- **Machine learning and numerical computing:** Python, PyTorch, GPyTorch, NumPy, and KeOps.
+- **Machine learning:** Python, PyTorch, GPyTorch, NumPy, and KeOps.
 - **Robotics and computer vision:** MuJoCo, Isaac Sim, OpenCV, PyTorch3D, and NvDiffRast.

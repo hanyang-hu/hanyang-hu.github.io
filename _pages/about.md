@@ -7,7 +7,7 @@ redirect_from:
   - /about.html
 ---
 
-I’m a master’s student in Electrical and Computer Engineering at **UC San Diego**, specializing in Intelligent Systems, Robotics & Control. I work with Prof. Michael C. Yip in the [Advanced Robotics and Controls Lab](https://ucsdarclab.com/), where I use endoscopic video to estimate surgical instrument pose and joint angles in real time. I also work on visual servoing, which uses camera feedback to guide instrument motion.
+I’m a master’s student in Electrical and Computer Engineering at **UC San Diego**, specializing in Intelligent Systems, Robotics & Control. I conduct research in the [Advanced Robotics and Controls Lab](https://ucsdarclab.com/), led by Prof. Michael C. Yip. I use endoscopic video to estimate surgical instrument pose and joint angles in real time. I also work on visual servoing, which uses camera feedback to guide instrument motion.
 
 ## Research Interests
 
