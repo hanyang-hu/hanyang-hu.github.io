@@ -13,25 +13,28 @@ author_profile: true
 
 ### Visual State Estimation and Feedback for Autonomous Robotic Surgery
 
-May 2025 to present · Advanced Robotics and Controls Lab, UC San Diego · PI Michael C. Yip
+May 2025 to September 2026 · Advanced Robotics and Controls Lab, UC San Diego · PI Michael C. Yip
 
-- [Real-time surgical instrument tracking]({{ '/portfolio/rendering-based-surgical-instrument-tracking/' | relative_url }}). Combined CMA-ES, batched rendering, and temporal filtering to estimate instrument pose and joint angles from monocular video in real time. The method supports two instruments and can operate without joint measurements.
-- [Robust surgical instrument tracking]({{ '/portfolio/robust-surgical-instrument-tracking/' | relative_url }}). Developed a query-based multitask detector with a pretrained DINOv3-B backbone to predict keypoints, shaft edges, and masks. Used an extended Kalman filter for tracking and tracker-guided self-training to adapt the detector from simulation to real-world video. The tracker achieved a mean reprojection error of 9.23 pixels at 179 frames per second on SurgPose.
+- [Real-time surgical instrument tracking]({{ '/portfolio/rendering-based-surgical-instrument-tracking/' | relative_url }}). Combined CMA-ES, batched rendering, and temporal filtering to estimate instrument pose and joint angles from monocular video at 43 frames per second, supporting bimanual tracking and tracking without joint measurements.
+- [Robust surgical instrument tracking]({{ '/portfolio/robust-surgical-instrument-tracking/' | relative_url }}). Designed a multitask Transformer decoder with a pretrained DINOv3-B backbone to jointly predict keypoints, shaft edges, and instrument masks. Developed uncertainty-aware fusion for robust tracking via keypoint, shaft-edge, and mask-cue fusion, achieving 179 frames per second without mask cues. Adapted the detector pretrained on synthetic images to unlabeled real-world video through tracker-guided self-training, reducing mean and P95 keypoint localization errors by 20% and 22%.
 
-### Undergraduate Research
+### Probabilistic Learning and Optimization
 
-May 2024 to April 2025 · National University of Singapore · Supervisor Jonathan Scarlett
+August 2024 to April 2025 · Department of Mathematics, National University of Singapore · Supervisor Jonathan Scarlett
 
-- [Efficient Gaussian Processes for Model-Based Planning]({{ '/portfolio/008-gp_for_rl/' | relative_url }}). Integrated scalable Gaussian process residual models into model-based planning to improve sample efficiency, achieving higher returns on Pendulum and HalfCheetah.
+- [Efficient Gaussian Processes for Model-Based Online Planning]({{ '/portfolio/008-gp_for_rl/' | relative_url }}). Integrated scalable Gaussian process residual models into model-based reinforcement learning to improve sample efficiency, achieving higher returns over the neural network baseline on inverted pendulum swing-up and HalfCheetah locomotion tasks.
+- **Unstructured High-Dimensional Bayesian Optimization**, August 2024 to August 2024. Investigated lengthscale adaptation and output warping for high-dimensional Bayesian optimization without assuming low-dimensional structure.
 
 ## Publications
 
-- **Real-time Rendering-based Surgical Instrument Tracking via Evolutionary Optimization.** Hanyang Hu, Zekai Liang, Florian Richter, and Michael C. Yip. Oral presentation at the IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2026. [Paper on arXiv](https://arxiv.org/abs/2603.11404)
-- **Robust Surgical Robotic Instrument Tracking via Sequential Multi-Cue Fusion and Sim-to-Real Self-Training.** Hanyang Hu, Zekai Liang, Florian Richter, and Michael C. Yip. arXiv preprint, 2026 (under review). [Preprint on arXiv](https://arxiv.org/abs/2610.05491)
+- **Real-time rendering-based surgical instrument tracking via evolutionary optimization.** Hanyang Hu, Zekai Liang, Florian Richter, and Michael C. Yip. Proceedings of the IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2026. Accepted. [Paper on arXiv](https://arxiv.org/abs/2603.11404)
+- **Robust surgical robotic instrument tracking via sequential multi-cue fusion and sim-to-real self-training.** Hanyang Hu, Zekai Liang, Florian Richter, and Michael C. Yip. arXiv preprint, 2026. Under review. [Preprint on arXiv](https://arxiv.org/abs/2610.05491)
 
-## Selected Project
+## Selected Course Projects
 
-- [Forced Variational Integrator Networks on the Unit Quaternion Group]({{ '/portfolio/009-S3FVIN/' | relative_url }}), September to December 2025. Extended LieFVINs to unit quaternions and enforced equivalent predictions for the two quaternions that represent the same rotation. Training converged faster when modeling planar pendulum dynamics.
+- **Learning Table Tennis Serve Reception under Uncertain Dynamics**, ECE 276C: Robot Manipulation and Control, September to December 2026. Used physics-based simulation and model-based planning to generate privileged expert demonstrations under known ball dynamics. Learned spin estimation and real-time strike prediction from vision and kinematics via privileged imitation learning, followed by actor-critic reinforcement learning. Achieved a 61.7% legal return rate under unseen dynamics.
+
+- [Forced Variational Integrator Networks on the Unit Quaternion Group]({{ '/portfolio/009-S3FVIN/' | relative_url }}), September to December 2025. Extended LieFVINs for physics-informed learning of robot dynamics using unit quaternions instead of rotation matrices, enforced quaternion sign invariance, and improved training convergence over the rotation-matrix baseline.
 
 ## Teaching
 
@@ -39,7 +42,7 @@ May 2024 to April 2025 · National University of Singapore · Supervisor Jonatha
 
 ## Academic Service
 
-- **Reviewer**, 2026. IEEE Robotics and Automation Letters (RA-L) and the IEEE International Conference on Robotics and Automation (ICRA 2027).
+- **Peer reviewer**, 2026. IEEE Robotics and Automation Letters (RA-L) and IEEE International Conference on Robotics and Automation (ICRA 2027).
 
 ## Honors and Awards
 
@@ -51,3 +54,8 @@ May 2024 to April 2025 · National University of Singapore · Supervisor Jonatha
 
 - **Machine learning:** Python, PyTorch, GPyTorch, NumPy, and KeOps.
 - **Robotics and computer vision:** MuJoCo, Isaac Sim, OpenCV, PyTorch3D, and NvDiffRast.
+
+## Standardized Tests
+
+- **GRE:** Verbal 160, Quantitative 168, Analytical Writing 4.0.
+- **IELTS Academic:** Overall 8.0.
